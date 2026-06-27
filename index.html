@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamp Login — Pull the Cord</title>
+    <meta name="description" content="An interactive lamp-powered login experience with an animated puppy friend.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="scene" id="scene">
+
+        <div class="vignette"></div>
+        <div class="room-glow"></div>
+
+        <div class="wall">
+            <div class="wall-texture"></div>
+            <div class="wall-frame"><div class="frame-inner"></div></div>
+        </div>
+
+        <div class="molding"></div>
+
+        <div class="table">
+            <div class="table-edge"></div>
+            <div class="table-face"></div>
+        </div>
+
+        <div class="books">
+            <div class="book book-1"></div>
+            <div class="book book-2"></div>
+            <div class="book book-3"></div>
+        </div>
+
+        <div class="light-pool"></div>
+        <div class="wall-light-wash"></div>
+        <div class="particles-container" id="particlesContainer"></div>
+
+        <!-- ===== LAMP (visible on login view) ===== -->
+        <div class="lamp" id="lamp">
+            <div class="lampshade">
+                <div class="shade-body"></div>
+                <div class="shade-glow"></div>
+                <div class="shade-rim-top"></div>
+                <div class="shade-rim-bottom"></div>
+                <div class="bulb-glow"></div>
+            </div>
+            <div class="light-cone"></div>
+            <div class="cord" id="cord">
+                <div class="cord-chain">
+                    <span class="chain-ball"></span><span class="chain-ball"></span>
+                    <span class="chain-ball"></span><span class="chain-ball"></span>
+                    <span class="chain-ball"></span><span class="chain-ball"></span>
+                    <span class="chain-ball"></span>
+                </div>
+                <div class="cord-handle" id="cordHandle"><div class="handle-ornament"></div></div>
+            </div>
+            <div class="lamp-harp"><div class="harp-left"></div><div class="harp-right"></div></div>
+            <div class="lamp-neck"></div>
+            <div class="lamp-ring ring-upper"></div>
+            <div class="lamp-column"></div>
+            <div class="lamp-ring ring-lower"></div>
+            <div class="lamp-base-neck"></div>
+            <div class="lamp-base"></div>
+            <div class="lamp-base-shadow"></div>
+        </div>
+
+        <!-- ===== PUPPY CHARACTER (visible on signup view) ===== -->
+        <div class="puppy-area" id="puppyArea">
+            <div class="puppy-glow"></div>
+            <div class="speech-bubble" id="speechBubble">
+                <span class="speech-text">Hello!</span>
+                <div class="speech-tail"></div>
+            </div>
+            <svg class="puppy-svg" viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+
+                <!-- TAIL (animated wag) -->
+                <g class="tail-wag">
+                    <path d="M218,235 C242,212 256,188 252,162" stroke="#be8a3c" stroke-width="15" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="250" cy="158" rx="12" ry="10" fill="#d4a060"/>
+                </g>
+
+                <!-- BACK LEGS -->
+                <ellipse cx="108" cy="302" rx="28" ry="17" fill="#be8a3c"/>
+                <ellipse cx="192" cy="302" rx="28" ry="17" fill="#be8a3c"/>
+                <ellipse cx="90" cy="310" rx="16" ry="9" fill="#d4a060"/>
+                <ellipse cx="210" cy="310" rx="16" ry="9" fill="#d4a060"/>
+
+                <!-- BODY -->
+                <ellipse cx="150" cy="252" rx="64" ry="72" fill="#d4a060"/>
+                <!-- Belly -->
+                <ellipse cx="150" cy="262" rx="40" ry="48" fill="#e8c48c"/>
+
+                <!-- RIGHT ARM (resting) -->
+                <rect x="186" y="246" width="26" height="52" rx="13" fill="#d4a060"/>
+                <ellipse cx="199" cy="300" rx="16" ry="10" fill="#d4a060"/>
+                <ellipse cx="199" cy="302" rx="11" ry="6" fill="#c09050"/>
+
+                <!-- LEFT ARM (WAVING — animated) -->
+                <g class="wave-arm">
+                    <path d="M100,232 C88,208 78,182 82,164" stroke="#d4a060" stroke-width="26" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="82" cy="158" rx="19" ry="16" fill="#d4a060"/>
+                    <ellipse cx="82" cy="160" rx="13" ry="11" fill="#c09050"/>
+                    <!-- Paw pads -->
+                    <circle cx="76" cy="155" r="3.2" fill="#b08040"/>
+                    <circle cx="88" cy="155" r="3.2" fill="#b08040"/>
+                    <circle cx="82" cy="150" r="3.2" fill="#b08040"/>
+                    <ellipse cx="82" cy="163" rx="7" ry="4" fill="#b08040"/>
+                </g>
+
+                <!-- HEAD -->
+                <g class="head-bob">
+                    <!-- Ears (behind head) -->
+                    <g class="ear-left-flop">
+                        <ellipse cx="92" cy="125" rx="23" ry="40" fill="#be8a3c" transform="rotate(20,92,108)"/>
+                        <ellipse cx="95" cy="128" rx="15" ry="30" fill="#a87030" transform="rotate(20,92,108)"/>
+                    </g>
+                    <g class="ear-right-flop">
+                        <ellipse cx="208" cy="125" rx="23" ry="40" fill="#be8a3c" transform="rotate(-20,208,108)"/>
+                        <ellipse cx="205" cy="128" rx="15" ry="30" fill="#a87030" transform="rotate(-20,208,108)"/>
+                    </g>
+
+                    <!-- Head shape -->
+                    <ellipse cx="150" cy="128" rx="62" ry="55" fill="#d4a060"/>
+                    <!-- Face lighter area -->
+                    <ellipse cx="150" cy="136" rx="47" ry="40" fill="#e8c48c"/>
+                    <!-- Forehead tuft -->
+                    <ellipse cx="150" cy="78" rx="14" ry="9" fill="#d4a060"/>
+                    <ellipse cx="142" cy="80" rx="8" ry="6" fill="#d4a060"/>
+                    <ellipse cx="158" cy="80" rx="8" ry="6" fill="#d4a060"/>
+
+                    <!-- EYES (animated blink) -->
+                    <g class="eyes-blink">
+                        <!-- Left eye -->
+                        <ellipse cx="125" cy="124" rx="14" ry="15" fill="white"/>
+                        <circle cx="127" cy="127" r="9" fill="#2a1a08"/>
+                        <circle cx="123" cy="122" r="3.8" fill="white"/>
+                        <circle cx="131" cy="130" r="1.8" fill="rgba(255,255,255,0.5)"/>
+                        <!-- Right eye -->
+                        <ellipse cx="175" cy="124" rx="14" ry="15" fill="white"/>
+                        <circle cx="173" cy="127" r="9" fill="#2a1a08"/>
+                        <circle cx="169" cy="122" r="3.8" fill="white"/>
+                        <circle cx="177" cy="130" r="1.8" fill="rgba(255,255,255,0.5)"/>
+                    </g>
+
+                    <!-- Eyebrows -->
+                    <path d="M107,110 Q121,103 136,108" stroke="#be8a3c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M164,108 Q179,103 193,110" stroke="#be8a3c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                    <!-- NOSE -->
+                    <ellipse cx="150" cy="150" rx="11" ry="8" fill="#2a1a08"/>
+                    <ellipse cx="147" cy="147" rx="5" ry="2.8" fill="#4a3020" opacity="0.5"/>
+
+                    <!-- Nose bridge line -->
+                    <line x1="150" y1="157" x2="150" y2="150" stroke="#5a3820" stroke-width="1.5"/>
+
+                    <!-- MOUTH (smile) -->
+                    <path d="M136,160 Q143,171 150,161 Q157,171 164,160" stroke="#5a3820" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                    <!-- TONGUE (animated) -->
+                    <g class="tongue-move">
+                        <ellipse cx="150" cy="172" rx="8" ry="12" fill="#e07070"/>
+                        <ellipse cx="150" cy="170" rx="5" ry="7" fill="#f09090"/>
+                    </g>
+
+                    <!-- Cheek blush -->
+                    <ellipse cx="106" cy="142" rx="14" ry="9" fill="rgba(240,140,110,0.18)"/>
+                    <ellipse cx="194" cy="142" rx="14" ry="9" fill="rgba(240,140,110,0.18)"/>
+
+                    <!-- Whisker dots -->
+                    <circle cx="120" cy="152" r="1.8" fill="#be8a3c"/>
+                    <circle cx="113" cy="156" r="1.8" fill="#be8a3c"/>
+                    <circle cx="180" cy="152" r="1.8" fill="#be8a3c"/>
+                    <circle cx="187" cy="156" r="1.8" fill="#be8a3c"/>
+                </g>
+
+                <!-- Ground shadow -->
+                <ellipse cx="150" cy="330" rx="88" ry="11" fill="rgba(0,0,0,0.18)" class="puppy-ground-shadow"/>
+            </svg>
+        </div>
+
+        <!-- ===== LOGIN PANEL ===== -->
+        <div class="login-panel" id="loginPanel">
+            <div class="login-card">
+                <div class="card-accent"></div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to continue your journey</p>
+                    </div>
+                    <form id="loginForm" onsubmit="return false;">
+                        <div class="form-group">
+                            <div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></div>
+                            <input type="email" id="emailInput" placeholder=" " required autocomplete="email">
+                            <label for="emailInput">Email Address</label>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                            <input type="password" id="passwordInput" placeholder=" " required autocomplete="current-password">
+                            <label for="passwordInput">Password</label>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <div class="form-options">
+                            <label class="remember-me"><input type="checkbox" id="rememberMe"><span class="custom-check"></span>Remember me</label>
+                            <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn"><span>Sign In</span><svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                    </form>
+                    <div class="divider"><span>or</span></div>
+                    <div class="card-footer"><p>Don't have an account? <a href="#" id="signUpLink">Create one</a></p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SIGNUP PANEL ===== -->
+        <div class="signup-panel" id="signupPanel">
+            <div class="login-card signup-card">
+                <div class="card-accent"></div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h1>Create Account</h1>
+                        <p>Join us and start your adventure</p>
+                    </div>
+                    <form id="signupForm" onsubmit="return false;">
+                        <div class="form-group">
+                            <div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                            <input type="text" id="fullNameInput" placeholder=" " required autocomplete="name">
+                            <label for="fullNameInput">Full Name</label>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 7L2 7"/></svg></div>
+                            <input type="email" id="signupEmailInput" placeholder=" " required autocomplete="email">
+                            <label for="signupEmailInput">Email Address</label>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                            <input type="password" id="signupPasswordInput" placeholder=" " required autocomplete="new-password">
+                            <label for="signupPasswordInput">Password</label>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <div class="form-group">
+                            <div class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                            <input type="password" id="confirmPasswordInput" placeholder=" " required autocomplete="new-password">
+                            <label for="confirmPasswordInput">Confirm Password</label>
+                            <div class="input-highlight"></div>
+                        </div>
+                        <button type="submit" class="submit-btn" id="signupBtn"><span>Create Account</span><svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                    </form>
+                    <div class="divider"><span>or</span></div>
+                    <div class="card-footer"><p>Already have an account? <a href="#" id="signInLink">Sign in</a></p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hint -->
+        <div class="hint" id="hint">
+            <div class="hint-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+            <span>Pull the cord</span>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
